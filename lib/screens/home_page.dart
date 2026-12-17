@@ -15,6 +15,8 @@ class HomePage extends StatelessWidget {
       'https://www.facebook.com/profile.php?id=61589590780954';
   static const _instagramProfileUrl =
       'https://www.instagram.com/zeraus.tech/';
+  static const _linkedinProfileUrl =
+      'https://www.linkedin.com/company/zeraus-tech';
 
   Future<void> _openFacebookProfile() async {
     final facebookProfile = Uri.parse(_facebookProfileUrl);
@@ -35,6 +37,17 @@ class HomePage extends StatelessWidget {
     )) {
       // ignore: avoid_print
       print('Could not launch $instagramProfile');
+    }
+  }
+
+  Future<void> _openLinkedInProfile() async {
+    final linkedinProfile = Uri.parse(_linkedinProfileUrl);
+    if (!await launchUrl(
+      linkedinProfile,
+      mode: LaunchMode.externalApplication,
+    )) {
+      // ignore: avoid_print
+      print('Could not launch $linkedinProfile');
     }
   }
 
@@ -176,6 +189,11 @@ class HomePage extends StatelessWidget {
                             onPressed: _openInstagramProfile,
                             icon: const Icon(Icons.camera_alt_outlined),
                             label: const Text('Instagram'),
+                          ),
+                          ElevatedButton.icon(
+                            onPressed: _openLinkedInProfile,
+                            icon: const Icon(Icons.work_outline),
+                            label: const Text('LinkedIn'),
                           ),
                           Tooltip(
                             message: 'Canal de WhatsApp próximo a habilitarse',
